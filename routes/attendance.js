@@ -124,6 +124,12 @@ function readCR(req) {
 /* Resolves which batch this request may act on. CRs are locked to their own
    batch; the admin may name any MPH batch. */
 async function scope(req, res, next) {
+  try { await scopeInner(req, res, next); } catch (e) {
+    console.error('[attendance] scope', e);
+    res.status(500).json({ error: 'The attendance database is not ready — please try again shortly.' });
+  }
+}
+async function scopeInner(req, res, next) {
   const admin = readAdmin(req);
   const cr = readCR(req);
   const asked = (req.query.batch || (req.body && req.body.batch) || '').toString();
