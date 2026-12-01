@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#381A6B"/>
+<title>Class Attendance | RSPH Smart Timetable</title>
+<link rel="icon" type="image/svg+xml" href="/assets/rsph_icon.svg"/>
+<link rel="stylesheet" href="/assets/style.css"/>
+<link rel="stylesheet" href="/assets/attendance.css"/>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+
+<div class="page-title-bar">
+  <span class="eyebrow smallcaps">MPH &middot; Class representative</span>
+  <h1>Class Attendance</h1>
+  <p>Each day's classes are taken from the timetable. Check the faculty name and topic, tick anyone who was absent, then save. Classes you haven't recorded yet show up under <strong>Pending</strong>.</p>
+</div>
+
+<!-- sign in -->
+<div id="login" class="att-card" style="max-width:440px;display:none">
+  <h2>Sign in</h2>
+  <form id="login-form">
+    <label>Your batch<select id="l-batch" required></select></label>
+    <label>Your name<input type="text" id="l-name" autocomplete="name" placeholder="e.g. Priya S (CR)" required/></label>
+    <label>Batch PIN<input type="password" id="l-pin" inputmode="numeric" autocomplete="current-password" required/></label>
+    <p class="att-err" id="l-err"></p>
+    <button class="btn primary" type="submit">Sign in</button>
+  </form>
+  <p style="font-size:12.5px;color:var(--ink-soft);margin:14px 0 0">The programme office gives each batch's CR the PIN. You stay signed in on this phone for 30 days.</p>
+</div>
+
+<!-- app -->
+<div id="app" style="display:none">
+  <div class="att-topbar">
+    <div class="who"><strong id="a-label"></strong><br/>Signed in as <span id="a-who"></span></div>
+    <button class="btn" id="a-logout" type="button">Sign out</button>
+  </div>
+
+  <div class="att-tabs" id="tabs">
+    <button type="button" data-tab="mark" aria-pressed="true">Mark</button>
+    <button type="button" data-tab="pending" aria-pressed="false">Pending<span class="att-badge" id="pend-badge" style="display:none"></span></button>
+    <button type="button" data-tab="report" aria-pressed="false">Report</button>
+    <button type="button" data-tab="students" aria-pressed="false">Students</button>
+  </div>
+
+  <section id="t-mark"></section>
+  <section id="t-pending" style="display:none"></section>
+  <section id="t-report" style="display:none"></section>
+  <section id="t-students" style="display:none"></section>
+</div>
+
+</main>
+<div id="site-footer"></div>
+<div id="toast" class="toast" style="display:none"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" defer></script>
+<script src="/assets/data.js"></script>
+<script src="/assets/app.js"></script>
+<script src="/assets/attendance-core.js"></script>
+<script src="/assets/attendance.js"></script>
+</body>
+</html>
