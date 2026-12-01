@@ -86,3 +86,57 @@ CREATE TABLE IF NOT EXISTS timetables (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE(prog, sem)
 );
+
+-- ===========================================================================
+-- Attendance (MPH only for now). A batch is one MPH semester timetable
+-- (att_batches.id = timetables.id, e.g. 'mph-3'). The class representative
+-- (CR) signs in with the batch PIN the admin sets and records, per class,
+-- who was present; the class list for a date is generated from that batch's
+-- timetable so the CR only confirms / corrects it.
+-- ===========================================================================
+CREATE TABLE IF NOT EXISTS att_batches (
+  id         TEXT PRIMARY KEY,               -- = timetables.id
+  cr_name    TEXT,                           -- who the admin issued the PIN to
+  pin_hash   TEXT,                           -- bcrypt of the CR PIN; NULL = CR sign-in disabled
+  track_from DATE,                           -- first date attendance is tracked from
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS att_students (
+  id         SERIAL PRIMARY KEY,
+  batch_id   TEXT NOT NULL,
+  roll_no    TEXT,
+  name       TEXT NOT NULL,
+  active     BOOLEAN NOT NULL DEFAULT true,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS att_students_uniq ON att_students (batch_id, lower(name));
+
+CREATE TABLE IF NOT EXISTS att_sessions (
+  id           SERIAL PRIMARY KEY,
+  batch_id     TEXT NOT NULL,
+  date         DATE NOT NULL,
+  slot_key     TEXT NOT NULL,                -- 's<i>' = timetable slot i; 'x…' = extra class
+  start_time   TEXT,
+  end_time     TEXT,
+  course_code  TEXT,
+  course_title TEXT NOT NULL,
+  faculty      TEXT,
+  kind         TEXT,
+  topic        TEXT,
+  held         BOOLEAN NOT NULL DEFAULT true, -- false = class did not happen (holiday, cancelled)
+  note         TEXT,
+  scheduled    BOOLEAN NOT NULL DEFAULT true, -- false = extra class not on the timetable
+  marked_by    TEXT,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (batch_id, date, slot_key)
+);
+
+CREATE TABLE IF NOT EXISTS att_marks (
+  session_id INT NOT NULL REFERENCES att_sessions(id) ON DELETE CASCADE,
+  student_id INT NOT NULL REFERENCES att_students(id) ON DELETE CASCADE,
+  status     TEXT NOT NULL CHECK (status IN ('P','A','OD')),
+  PRIMARY KEY (session_id, student_id)
+);

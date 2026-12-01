@@ -80,7 +80,7 @@ function switchSection(name) {
   $$('#seg-section button').forEach(function (b) {
     b.setAttribute('aria-pressed', String(b.getAttribute('data-section') === name));
   });
-  ['guide', 'courses', 'electives', 'timetables', 'modules', 'faculty', 'insights', 'account'].forEach(function (s) {
+  ['guide', 'courses', 'electives', 'timetables', 'modules', 'attendance', 'faculty', 'insights', 'account'].forEach(function (s) {
     document.getElementById('sec-' + s).style.display = (s === name) ? 'block' : 'none';
   });
   if (name === 'guide') renderGuide();
@@ -88,6 +88,7 @@ function switchSection(name) {
   if (name === 'electives') loadElectives();
   if (name === 'timetables') loadTimetables();
   if (name === 'modules') renderModulesSection();
+  if (name === 'attendance') window.AttAdmin.render();
   if (name === 'faculty') renderFaculty();
   if (name === 'insights') renderInsights();
   if (name === 'account') renderAccount();
@@ -135,6 +136,19 @@ function renderGuide() {
       '<p>This is the list shown on the public Courses page under &ldquo;Elective pool&rdquo; &mdash; the courses a ' +
       'programme&rsquo;s MDEC/O-GEC slots can be filled from. Add, edit and delete work exactly like the Courses tab: ' +
       'Programme, Code, Title, then <strong>Add elective</strong>.</p>') +
+  '</div></div>';
+
+  html += '<div class="admin-card"><h2>Attendance (MPH)</h2><div class="lecture-guide" style="padding:0">' +
+    guideStep('&#128273;', 'Give the CR access',
+      '<p>Open <strong>Attendance &rarr; Roster &amp; CR access</strong>, pick the batch, type the CR&rsquo;s name and a PIN, and click ' +
+      '<strong>Save</strong>. Send the CR the link <code>/attendance</code> on this site plus the PIN. Each batch has its own PIN, and a CR can only see their own batch.</p>') +
+    guideStep('&#9989;', 'What the CR does',
+      '<p>The CR&rsquo;s phone lists the day&rsquo;s classes straight from the timetable, with course title and faculty already filled in. They tap a class, ' +
+      'check the faculty name, enter the topic, mark anyone absent and save. Extra classes and holidays can be added too. Under <strong>Pending</strong> they see ' +
+      'every timetabled class since the tracking start date that hasn&rsquo;t been recorded yet, so earlier weeks can be filled in.</p>') +
+    guideStep('&#128202;', 'Dashboard &amp; Excel',
+      '<p>Choose a batch, date range and (optionally) a course. You see each student&rsquo;s percentage overall and per course, with anyone under 75% flagged, ' +
+      'along with course and faculty totals, a full class log and the list of unrecorded classes. <strong>Download Excel</strong> gives you a workbook with three sheets: Summary, a day-wise Register (P/A/OD) and Classes.</p>') +
   '</div></div>';
 
   html += '<div class="admin-card"><h2>Timetables</h2><div class="lecture-guide" style="padding:0">' +
