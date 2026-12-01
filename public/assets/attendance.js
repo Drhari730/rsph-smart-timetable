@@ -26,18 +26,29 @@ function activeStudents() { return S.students.filter(function (s) { return s.act
 /* =========================================================================
    SIGN IN
    ========================================================================= */
-function showLogin() {
+function showLogin(msg) {
   $('app').style.display = 'none';
   $('login').style.display = 'block';
+  $('l-err').textContent = msg || '';
   api('GET', '/api/attendance/batches').then(function (list) {
+    if (!Array.isArray(list) || !list.length) {
+      $('l-err').textContent = 'No MPH batch is set up for attendance yet. Ask the programme office.';
+      return;
+    }
     $('l-batch').innerHTML = list.map(function (b) {
       return '<option value="' + esc(b.id) + '"' + (b.hasPin ? '' : ' disabled') + '>' + esc(b.label) +
         (b.hasPin ? '' : ' — not open yet') + '</option>';
     }).join('');
     var firstOpen = list.filter(function (b) { return b.hasPin; })[0];
     if (firstOpen) $('l-batch').value = firstOpen.id;
+    if (!firstOpen && !msg) $('l-err').textContent = 'Attendance sign-in has not been switched on for any batch yet. The programme office sets the PIN in Admin → Attendance.';
     try { var n = localStorage.getItem('att-name'); if (n) $('l-name').value = n; } catch (e) {}
-  }).catch(fail);
+  }).catch(function (e) {
+    $('l-batch').innerHTML = '<option value="">(unavailable)</option>';
+    $('l-err').textContent = e.status === 404 ?
+      'The attendance service is not running on this server yet — the latest version may still be deploying. Refresh in a few minutes.' :
+      'Could not reach the attendance service (' + e.message + '). Refresh in a moment.';
+  });
 }
 
 $('login-form').addEventListener('submit', function (e) {
@@ -65,7 +76,16 @@ function boot() {
   }).then(function () {
     switchTab(S.students.length ? 'mark' : 'students');
     refreshPending();
-  }).catch(function (e) { if (e.status === 401 || e.status === 400) showLogin(); else fail(e); });
+  }).catch(function (e) {
+    // Never leave a blank page: any failure lands on the sign-in card with a reason.
+    if (e.status === 401 || e.status === 400) showLogin();
+    else if (e.status === 404 && /batch/i.test(e.message)) {
+      api('POST', '/api/attendance/cr/logout').catch(function () {});
+      showLogin('Your batch is no longer set up. Please sign in again.');
+    } else showLogin(e.status === 404 ?
+      'The attendance service is not running on this server yet — the latest version may still be deploying.' :
+      'Could not load attendance (' + e.message + ').');
+  });
 }
 
 function loadStudents() {
