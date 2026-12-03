@@ -942,8 +942,7 @@ function header(active) {
   // here at all, so students never see them.
   const nav = [
     ['timetable.html', 'Timetables'],
-    ['courses.html', 'Courses'],
-    ['/attendance', 'Attendance']
+    ['courses.html', 'Courses']
   ];
   return '<header class="site-header"><div class="bar">' +
     '<a href="timetable.html" class="brand"><img src="assets/rsph_logo.svg" alt="Ramaiah School of Public Health"/>' +

@@ -455,7 +455,16 @@ function renderStudents() {
 /* =========================================================================
    START
    ========================================================================= */
-RSPH_READY.then(function () { TT.mountChrome('/attendance'); }).catch(function () {});
+/* The CR page stands alone: just the school logo, no links to the timetable,
+   course pages or admin. */
+(function () {
+  var h = document.getElementById('site-header');
+  if (h) h.outerHTML = '<header class="site-header"><div class="bar"><span class="brand">' +
+    '<img src="/assets/rsph_logo.svg" alt="Ramaiah School of Public Health"/>' +
+    '<span class="brand-text">Class Attendance<br/>MPH</span></span></div><div class="header-rule"></div></header>';
+  var f = document.getElementById('site-footer');
+  if (f) f.remove();
+})();
 boot();
 
 })();
