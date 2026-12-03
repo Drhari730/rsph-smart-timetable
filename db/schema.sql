@@ -134,6 +134,9 @@ CREATE TABLE IF NOT EXISTS att_sessions (
   UNIQUE (batch_id, date, slot_key)
 );
 
+-- room typed by the CR for each class
+ALTER TABLE att_sessions ADD COLUMN IF NOT EXISTS room TEXT;
+
 CREATE TABLE IF NOT EXISTS att_marks (
   session_id INT NOT NULL REFERENCES att_sessions(id) ON DELETE CASCADE,
   student_id INT NOT NULL REFERENCES att_students(id) ON DELETE CASCADE,

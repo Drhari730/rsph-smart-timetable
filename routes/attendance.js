@@ -269,7 +269,7 @@ router.get('/day', scope, wrap(async (req, res) => {
   const planned = scheduledFor(req.batch, date, courses);
   const { rows: sess } = await pool.query(
     `SELECT id, slot_key, start_time, end_time, course_code, course_title, faculty, kind, topic, held, note,
-            scheduled, marked_by, updated_at
+            room, scheduled, marked_by, updated_at
      FROM att_sessions WHERE batch_id = $1 AND date = $2`, [req.batch.id, date]);
   const ids = sess.map(s => s.id);
   const marks = {};
@@ -291,11 +291,13 @@ router.get('/day', scope, wrap(async (req, res) => {
     last.forEach(r => { fac[r.k] = r.faculty; });
     planned.forEach(p => { if (!p.faculty) p.faculty = fac[p.course_code || p.course_title] || null; });
   }
-  const classes = planned.map(p => Object.assign({ planned: true }, p, { record: byKey[p.slot_key] || null }));
-  sess.filter(s => !planned.some(p => p.slot_key === s.slot_key)).forEach(s => {
+  // The timetable is tentative, so the CR enters each class (subject, faculty,
+  // time, room) as it actually happened; only recorded classes are listed.
+  const classes = [];
+  sess.forEach(s => {
     classes.push({
       planned: false, slot_key: s.slot_key, start_time: s.start_time, end_time: s.end_time,
-      course_code: s.course_code, course_title: s.course_title, faculty: s.faculty, kind: s.kind, record: s
+      course_code: s.course_code, course_title: s.course_title, faculty: s.faculty, kind: s.kind, room: s.room, record: s
     });
   });
   classes.sort((a, b) => String(a.start_time || '99').localeCompare(String(b.start_time || '99')));
@@ -323,17 +325,17 @@ router.put('/session', scope, wrap(async (req, res) => {
     await client.query('BEGIN');
     const { rows: [row] } = await client.query(
       `INSERT INTO att_sessions (batch_id, date, slot_key, start_time, end_time, course_code, course_title,
-                                 faculty, kind, topic, held, note, scheduled, marked_by)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+                                 faculty, kind, topic, held, note, scheduled, marked_by, room)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
        ON CONFLICT (batch_id, date, slot_key) DO UPDATE SET
          start_time = EXCLUDED.start_time, end_time = EXCLUDED.end_time,
          course_code = EXCLUDED.course_code, course_title = EXCLUDED.course_title,
          faculty = EXCLUDED.faculty, kind = EXCLUDED.kind, topic = EXCLUDED.topic,
-         held = EXCLUDED.held, note = EXCLUDED.note, marked_by = EXCLUDED.marked_by, updated_at = now()
+         held = EXCLUDED.held, note = EXCLUDED.note, marked_by = EXCLUDED.marked_by, room = EXCLUDED.room, updated_at = now()
        RETURNING id`,
       [req.batch.id, s.date, slotKey, clean(s.start_time, 5), clean(s.end_time, 5), clean(s.course_code, 20),
        title, clean(s.faculty, 120), clean(s.kind, 20), clean(s.topic, 300), held, clean(s.note, 300),
-       !slotKey.startsWith('x'), req.who]);
+       !slotKey.startsWith('x'), req.who, clean(s.room, 80)]);
 
     await client.query('DELETE FROM att_marks WHERE session_id = $1', [row.id]);
     if (held) {

@@ -142,11 +142,8 @@ function wireDateBar() {
 function renderDay() {
   var d = S.day, html = dateBar();
   if (!S.students.length) html += '<div class="att-note warn">Add your class list under <strong>Students</strong> first.</div>';
-  if (!d.inTerm) html += '<div class="att-note">This date is outside the semester on the timetable. You can still add an extra class if one was held.</div>';
-  else if (d.beforeTracking) html += '<div class="att-note">Attendance tracking for this batch starts on ' + ATT.fmtDate(S.me.trackFrom) + '.</div>';
-
   if (!d.classes.length) {
-    html += '<p class="att-empty">No classes on the timetable for this day.</p>';
+    html += '<p class="att-empty">No classes recorded for this day yet. Tap <strong>+ Add class</strong> for each class held.</p>';
   } else {
     html += d.classes.map(function (c, i) {
       var r = c.record, cls = 'todo', state = '<span class="big">—</span>Not recorded';
@@ -159,7 +156,7 @@ function renderDay() {
       var fac = r ? r.faculty : c.faculty;
       var topic = r && r.topic;
       return '<div class="att-class ' + cls + '" data-i="' + i + '" role="button" tabindex="0">' +
-        '<div class="main"><span class="time">' + esc(ATT.timeRange(r && r.start_time ? r : c)) + (c.planned ? '' : ' · extra class') + '</span>' +
+        '<div class="main"><span class="time">' + esc(ATT.timeRange(r && r.start_time ? r : c)) + (r && r.room ? ' · ' + esc(r.room) : '') + '</span>' +
         '<span class="title">' + esc(r ? r.course_title : c.course_title) + '</span>' +
         '<span class="meta">' + esc([r ? r.course_code : c.course_code, fac || 'Faculty not set'].filter(Boolean).join(' · ')) +
         (topic ? '<br/>Topic: ' + esc(topic) : '') + '</span></div>' +
@@ -167,9 +164,7 @@ function renderDay() {
     }).join('');
   }
   html += '<div class="att-actions">' +
-    '<button class="btn" id="d-extra" type="button">+ Add extra class</button>' +
-    (d.classes.some(function (c) { return c.planned && !c.record; }) ?
-      '<button class="btn" id="d-holiday" type="button">Mark day as holiday / no classes</button>' : '') +
+    '<button class="btn primary" id="d-extra" type="button">+ Add class</button>' +
     '</div>';
 
   $('t-mark').innerHTML = html;
@@ -214,17 +209,20 @@ function openSheet(c) {
   ov.className = 'att-overlay';
   ov.innerHTML =
     '<div class="att-sheet" role="dialog" aria-modal="true">' +
-    '<div class="att-sheet-head"><div><h3>' + (c ? esc(base.course_title) : 'Extra class') + '</h3>' +
+    '<div class="att-sheet-head"><div><h3>' + (c ? esc(base.course_title) : 'New class') + '</h3>' +
       '<div class="sub">' + ATT.fmtDate(S.date, true) + (c ? ' · ' + esc(ATT.timeRange(base)) : '') + '</div></div>' +
       '<button class="att-close" type="button" aria-label="Close">&times;</button></div>' +
     '<div class="att-sheet-body">' +
       '<div class="att-held"><button type="button" class="yes" data-h="1">Class held</button><button type="button" class="no" data-h="0">Not held</button></div>' +
-      '<label>Course title<input id="f-title" value="' + esc(base.course_title || '') + '" placeholder="e.g. Global Health"/></label>' +
+      '<label>Class / subject<input id="f-title" list="f-titles" value="' + esc(base.course_title || '') + '" placeholder="Pick or type, e.g. Epidemiology, Seminar"/></label>' +
+      '<datalist id="f-titles">' + classSuggestions().map(function (t) { return '<option value="' + esc(t) + '"></option>'; }).join('') + '</datalist>' +
       '<div class="att-grid3">' +
         '<label>Faculty<input id="f-fac" value="' + esc(base.faculty || '') + '" placeholder="Who took the class"/></label>' +
         '<label>Start<input id="f-start" type="time" value="' + esc(base.start_time || '') + '"/></label>' +
         '<label>End<input id="f-end" type="time" value="' + esc(base.end_time || '') + '"/></label>' +
       '</div>' +
+      '<label>Room<input id="f-room" list="f-rooms" value="' + esc(base.room || '') + '" placeholder="e.g. Community Medicine Demo room 1"/></label>' +
+      '<datalist id="f-rooms">' + roomSuggestions().map(function (t) { return '<option value="' + esc(t) + '"></option>'; }).join('') + '</datalist>' +
       '<div id="f-heldbox">' +
         '<label>Topic covered <span style="text-transform:none;font-weight:400">(optional)</span><input id="f-topic" value="' + esc((r && r.topic) || '') + '" placeholder="e.g. Unit 2 – Demographic transition"/></label>' +
         '<div class="att-quick">' +
@@ -313,10 +311,12 @@ function openSheet(c) {
       date: S.date, slot_key: c ? c.slot_key : null,
       course_title: title, course_code: base.course_code || null, kind: base.kind || 'lecture',
       faculty: q('#f-fac').value.trim(), start_time: q('#f-start').value, end_time: q('#f-end').value,
+      room: q('#f-room').value.trim(),
       held: held, topic: held ? q('#f-topic').value.trim() : null,
       note: held ? null : q('#f-note').value.trim(), marks: held ? marks : {}
     };
     this.disabled = true;
+    try { var rs = JSON.parse(localStorage.getItem('att-rooms') || '[]'); if (body.room && rs.indexOf(body.room) < 0) { rs.unshift(body.room); localStorage.setItem('att-rooms', JSON.stringify(rs.slice(0, 8))); } } catch (e) {}
     api('PUT', '/api/attendance/session', body).then(function () {
       close(); toast('Saved.'); loadDay(); refreshPending();
     }).catch(function (e) { q('#f-save').disabled = false; fail(e); });
@@ -331,6 +331,23 @@ function openSheet(c) {
   setHeld(held);
   drawRoster();
   q(c ? '#f-fac' : '#f-title').focus();
+}
+
+/* Suggestions so the CR mostly picks instead of typing: this programme's
+   courses plus the usual academic activities, and rooms used before. */
+function classSuggestions() {
+  var out = [];
+  (RSPH.courses || []).forEach(function (c) { if (c.prog === 'mph') out.push(TT.plain(c.title)); });
+  ['Seminar', 'Seminar / Article Discussion', 'Group Discussion', 'Journal Club', 'Guest Lecture', 'Case-based Discussion',
+   'Hands-on Exercises', 'Brainstorming Session', 'Mentor–Mentee Meeting', 'Public Health Lecture Series', 'Remedial Classes']
+    .forEach(function (t) { out.push(t); });
+  return out.filter(function (t, i) { return out.indexOf(t) === i; });
+}
+function roomSuggestions() {
+  var out = ['Community Medicine Demo room 1'];
+  ((S.day && S.day.classes) || []).forEach(function (c) { if (c.record && c.record.room && out.indexOf(c.record.room) < 0) out.push(c.record.room); });
+  try { (JSON.parse(localStorage.getItem('att-rooms') || '[]')).forEach(function (r) { if (out.indexOf(r) < 0) out.push(r); }); } catch (e) {}
+  return out;
 }
 
 /* =========================================================================
