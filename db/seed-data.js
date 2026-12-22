@@ -211,12 +211,10 @@ const timetables = [
           "t": "Epidemiology"
         },
         {
-          "c": "PHC501A",
-          "f": "Dr. Tejaswini B. D",
           "i": 4,
-          "k": "lecture",
           "n": 1,
-          "t": "Principles and Practice of Public Health"
+          "t": "Group Discussion",
+          "k": "academic"
         },
         {
           "i": 5,
@@ -331,27 +329,27 @@ const timetables = [
         },
         {
           "i": 2,
+          "k": "academic",
           "n": 1,
-          "t": "Group Discussion",
-          "k": "academic"
+          "t": "Group Discussion"
         },
         {
           "i": 4,
+          "k": "academic",
           "n": 1,
-          "t": "Seminar / Article Discussion",
-          "k": "academic"
+          "t": "Seminar / Article Discussion"
         },
         {
           "i": 5,
+          "k": "academic",
           "n": 1,
-          "t": "Seminar",
-          "k": "academic"
+          "t": "Seminar"
         },
         {
           "i": 6,
+          "k": "academic",
           "n": 1,
-          "t": "Hands-on Exercises",
-          "k": "academic"
+          "t": "Hands-on Exercises"
         }
       ],
       "Wed": [
@@ -935,12 +933,10 @@ const timetables = [
             "t": "Epidemiology"
           },
           {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
             "i": 4,
-            "k": "lecture",
             "n": 1,
-            "t": "Principles and Practice of Public Health"
+            "t": "Group Discussion",
+            "k": "academic"
           },
           {
             "i": 5,
@@ -971,12 +967,10 @@ const timetables = [
             "t": "Epidemiology"
           },
           {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
             "i": 4,
-            "k": "lecture",
             "n": 1,
-            "t": "Principles and Practice of Public Health"
+            "t": "Group Discussion",
+            "k": "academic"
           },
           {
             "i": 5,
@@ -1007,12 +1001,10 @@ const timetables = [
             "t": "Epidemiology"
           },
           {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
             "i": 4,
-            "k": "lecture",
             "n": 1,
-            "t": "Principles and Practice of Public Health"
+            "t": "Group Discussion",
+            "k": "academic"
           },
           {
             "i": 5,
@@ -1043,12 +1035,10 @@ const timetables = [
             "t": "Epidemiology"
           },
           {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
             "i": 4,
-            "k": "lecture",
             "n": 1,
-            "t": "Principles and Practice of Public Health"
+            "t": "Group Discussion",
+            "k": "academic"
           },
           {
             "i": 5,
@@ -1079,12 +1069,10 @@ const timetables = [
             "t": "Epidemiology"
           },
           {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
             "i": 4,
-            "k": "lecture",
             "n": 1,
-            "t": "Principles and Practice of Public Health"
+            "t": "Group Discussion",
+            "k": "academic"
           },
           {
             "i": 5,
@@ -1115,12 +1103,10 @@ const timetables = [
             "t": "Epidemiology"
           },
           {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
             "i": 4,
-            "k": "lecture",
             "n": 1,
-            "t": "Principles and Practice of Public Health"
+            "t": "Group Discussion",
+            "k": "academic"
           },
           {
             "i": 5,
@@ -1151,12 +1137,10 @@ const timetables = [
             "t": "Epidemiology"
           },
           {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
             "i": 4,
-            "k": "lecture",
             "n": 1,
-            "t": "Principles and Practice of Public Health"
+            "t": "Group Discussion",
+            "k": "academic"
           },
           {
             "i": 5,
@@ -1187,12 +1171,10 @@ const timetables = [
             "t": "Epidemiology"
           },
           {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
             "i": 4,
-            "k": "lecture",
             "n": 1,
-            "t": "Principles and Practice of Public Health"
+            "t": "Group Discussion",
+            "k": "academic"
           },
           {
             "i": 5,
@@ -1223,12 +1205,10 @@ const timetables = [
             "t": "Epidemiology"
           },
           {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
             "i": 4,
-            "k": "lecture",
             "n": 1,
-            "t": "Principles and Practice of Public Health"
+            "t": "Group Discussion",
+            "k": "academic"
           },
           {
             "i": 5,
