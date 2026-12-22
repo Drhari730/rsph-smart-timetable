@@ -154,7 +154,7 @@ const timetables = [
     "flags": [
       "Semester 1 officially starts on 16 November 2026 (Day 1) and runs to 20 February 2027.",
       "The Saturday afternoon block is spelt &ldquo;Brainstroming&rdquo; in the source; shown here corrected.",
-      "From 22 December 2026 each morning is given to one subject: Tuesday 9:00 am &ndash; 1:15 pm Public Health Systems &amp; Health Policy; Wednesday Biostatistics (open book 9:00 &ndash; 10:45 am, then class); Friday Epidemiology (open book 9:00 &ndash; 10:45 am, then class). Weeks before this date show the timetable as it was then."
+      "From 22 December 2026 each morning is given to one subject: Tuesday 9:00 am &ndash; 12:00 pm Public Health Systems &amp; Health Policy; Wednesday Biostatistics (open book 9:00 &ndash; 10:45 am, then class); Friday Epidemiology (open book 9:00 &ndash; 10:45 am, then class). Weeks before this date show the timetable as it was then."
     ],
     "slots": [
       {
@@ -198,9 +198,9 @@ const timetables = [
       "Fri": [
         {
           "i": 0,
+          "k": "academic",
           "n": 1,
-          "t": "Epidemiology &ndash; Open Book",
-          "k": "academic"
+          "t": "Epidemiology &ndash; Open Book"
         },
         {
           "c": "PHC503A",
@@ -326,28 +326,40 @@ const timetables = [
           "f": "Dr. G Hari Prakash",
           "i": 0,
           "k": "lecture",
-          "n": 3,
+          "n": 2,
           "t": "Public Health Systems and Health Policy"
         },
         {
-          "i": 4,
-          "k": "academic",
+          "i": 2,
           "n": 1,
-          "t": "Seminar / Article Discussion"
+          "t": "Group Discussion",
+          "k": "academic"
+        },
+        {
+          "i": 4,
+          "n": 1,
+          "t": "Seminar / Article Discussion",
+          "k": "academic"
         },
         {
           "i": 5,
-          "k": "academic",
-          "n": 2,
-          "t": "Seminar / Article Discussion"
+          "n": 1,
+          "t": "Seminar",
+          "k": "academic"
+        },
+        {
+          "i": 6,
+          "n": 1,
+          "t": "Hands-on Exercises",
+          "k": "academic"
         }
       ],
       "Wed": [
         {
           "i": 0,
+          "k": "academic",
           "n": 1,
-          "t": "Biostatistics &ndash; Open Book",
-          "k": "academic"
+          "t": "Biostatistics &ndash; Open Book"
         },
         {
           "c": "PHC505A",
@@ -377,482 +389,6 @@ const timetables = [
         }
       ],
       "__dates": {
-        "2026-11-27": [
-          {
-            "c": "PHC502A",
-            "f": "Dr. G Hari Prakash",
-            "i": 0,
-            "k": "lecture",
-            "n": 1,
-            "t": "Public Health Systems and Health Policy"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Ananth Ram (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2026-12-04": [
-          {
-            "c": "PHC502A",
-            "f": "Dr. G Hari Prakash",
-            "i": 0,
-            "k": "lecture",
-            "n": 1,
-            "t": "Public Health Systems and Health Policy"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Arun Kumar V (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2026-12-11": [
-          {
-            "c": "PHC502A",
-            "f": "Dr. G Hari Prakash",
-            "i": 0,
-            "k": "lecture",
-            "n": 1,
-            "t": "Public Health Systems and Health Policy"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Naveen R (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2026-12-18": [
-          {
-            "c": "PHC502A",
-            "f": "Dr. G Hari Prakash",
-            "i": 0,
-            "k": "lecture",
-            "n": 1,
-            "t": "Public Health Systems and Health Policy"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Anusha S (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2027-01-01": [
-          {
-            "i": 0,
-            "n": 1,
-            "t": "Epidemiology &ndash; Open Book",
-            "k": "academic"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Ananth Ram (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2027-01-08": [
-          {
-            "i": 0,
-            "n": 1,
-            "t": "Epidemiology &ndash; Open Book",
-            "k": "academic"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Ranjith V (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2027-01-15": [
-          {
-            "i": 0,
-            "n": 1,
-            "t": "Epidemiology &ndash; Open Book",
-            "k": "academic"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Lalitha K (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2027-01-22": [
-          {
-            "i": 0,
-            "n": 1,
-            "t": "Epidemiology &ndash; Open Book",
-            "k": "academic"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Dinesh Rajaram (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2027-01-29": [
-          {
-            "i": 0,
-            "n": 1,
-            "t": "Epidemiology &ndash; Open Book",
-            "k": "academic"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Naveen R (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2027-02-05": [
-          {
-            "i": 0,
-            "n": 1,
-            "t": "Epidemiology &ndash; Open Book",
-            "k": "academic"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Pavithra C (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2027-02-12": [
-          {
-            "i": 0,
-            "n": 1,
-            "t": "Epidemiology &ndash; Open Book",
-            "k": "academic"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Pavithra C (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2027-02-19": [
-          {
-            "i": 0,
-            "n": 1,
-            "t": "Epidemiology &ndash; Open Book",
-            "k": "academic"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Kadambari N (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
-        "2027-02-26": [
-          {
-            "i": 0,
-            "n": 1,
-            "t": "Epidemiology &ndash; Open Book",
-            "k": "academic"
-          },
-          {
-            "c": "PHC503A",
-            "f": "Dr. Babitha R (Community Medicine)",
-            "i": 1,
-            "k": "lecture",
-            "n": 2,
-            "t": "Epidemiology"
-          },
-          {
-            "c": "PHC501A",
-            "f": "Dr. Tejaswini B. D",
-            "i": 4,
-            "k": "lecture",
-            "n": 1,
-            "t": "Principles and Practice of Public Health"
-          },
-          {
-            "i": 5,
-            "k": "mentoring",
-            "n": 1,
-            "t": "Mentor&ndash;Mentee Meeting"
-          },
-          {
-            "i": 6,
-            "k": "academic",
-            "n": 1,
-            "t": "Public Health Lecture Series"
-          }
-        ],
         "2026-11-17": [
           {
             "i": 0,
@@ -1027,6 +563,44 @@ const timetables = [
             "t": "Remedial Classes"
           }
         ],
+        "2026-11-27": [
+          {
+            "c": "PHC502A",
+            "f": "Dr. G Hari Prakash",
+            "i": 0,
+            "k": "lecture",
+            "n": 1,
+            "t": "Public Health Systems and Health Policy"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Ananth Ram (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
         "2026-12-01": [
           {
             "i": 0,
@@ -1093,6 +667,44 @@ const timetables = [
             "k": "remedial",
             "n": 1,
             "t": "Remedial Classes"
+          }
+        ],
+        "2026-12-04": [
+          {
+            "c": "PHC502A",
+            "f": "Dr. G Hari Prakash",
+            "i": 0,
+            "k": "lecture",
+            "n": 1,
+            "t": "Public Health Systems and Health Policy"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Arun Kumar V (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
           }
         ],
         "2026-12-08": [
@@ -1163,6 +775,44 @@ const timetables = [
             "t": "Remedial Classes"
           }
         ],
+        "2026-12-11": [
+          {
+            "c": "PHC502A",
+            "f": "Dr. G Hari Prakash",
+            "i": 0,
+            "k": "lecture",
+            "n": 1,
+            "t": "Public Health Systems and Health Policy"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Naveen R (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
         "2026-12-15": [
           {
             "i": 0,
@@ -1229,6 +879,368 @@ const timetables = [
             "k": "remedial",
             "n": 1,
             "t": "Remedial Classes"
+          }
+        ],
+        "2026-12-18": [
+          {
+            "c": "PHC502A",
+            "f": "Dr. G Hari Prakash",
+            "i": 0,
+            "k": "lecture",
+            "n": 1,
+            "t": "Public Health Systems and Health Policy"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Anusha S (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
+        "2027-01-01": [
+          {
+            "i": 0,
+            "k": "academic",
+            "n": 1,
+            "t": "Epidemiology &ndash; Open Book"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Ananth Ram (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
+        "2027-01-08": [
+          {
+            "i": 0,
+            "k": "academic",
+            "n": 1,
+            "t": "Epidemiology &ndash; Open Book"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Ranjith V (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
+        "2027-01-15": [
+          {
+            "i": 0,
+            "k": "academic",
+            "n": 1,
+            "t": "Epidemiology &ndash; Open Book"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Lalitha K (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
+        "2027-01-22": [
+          {
+            "i": 0,
+            "k": "academic",
+            "n": 1,
+            "t": "Epidemiology &ndash; Open Book"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Dinesh Rajaram (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
+        "2027-01-29": [
+          {
+            "i": 0,
+            "k": "academic",
+            "n": 1,
+            "t": "Epidemiology &ndash; Open Book"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Naveen R (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
+        "2027-02-05": [
+          {
+            "i": 0,
+            "k": "academic",
+            "n": 1,
+            "t": "Epidemiology &ndash; Open Book"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Pavithra C (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
+        "2027-02-12": [
+          {
+            "i": 0,
+            "k": "academic",
+            "n": 1,
+            "t": "Epidemiology &ndash; Open Book"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Pavithra C (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
+        "2027-02-19": [
+          {
+            "i": 0,
+            "k": "academic",
+            "n": 1,
+            "t": "Epidemiology &ndash; Open Book"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Kadambari N (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
+          }
+        ],
+        "2027-02-26": [
+          {
+            "i": 0,
+            "k": "academic",
+            "n": 1,
+            "t": "Epidemiology &ndash; Open Book"
+          },
+          {
+            "c": "PHC503A",
+            "f": "Dr. Babitha R (Community Medicine)",
+            "i": 1,
+            "k": "lecture",
+            "n": 2,
+            "t": "Epidemiology"
+          },
+          {
+            "c": "PHC501A",
+            "f": "Dr. Tejaswini B. D",
+            "i": 4,
+            "k": "lecture",
+            "n": 1,
+            "t": "Principles and Practice of Public Health"
+          },
+          {
+            "i": 5,
+            "k": "mentoring",
+            "n": 1,
+            "t": "Mentor&ndash;Mentee Meeting"
+          },
+          {
+            "i": 6,
+            "k": "academic",
+            "n": 1,
+            "t": "Public Health Lecture Series"
           }
         ]
       }
